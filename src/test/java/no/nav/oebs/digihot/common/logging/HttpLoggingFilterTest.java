@@ -2,6 +2,7 @@ package no.nav.oebs.digihot.common.logging;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
 import no.nav.oebs.digihot.config.common.logging.HttpLoggingFilter;
 import no.nav.oebs.digihot.db.entity.KallLogg;
 import no.nav.oebs.digihot.db.repository.KallLoggRepository;
@@ -24,6 +25,21 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class HttpLoggingFilterTest {
+
+    @Test
+    void doFilter_shouldMaskAuthorizationOnlyInKallLogg() throws ServletException, IOException {
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/api/test");
+        request.addHeader("aUtHoRiZaTiOn", "Bearer test-value");
+        request.addHeader("Accept", "application/json");
+
+        httpLoggingFilter.doFilter(request, new MockHttpServletResponse(), (forwardedRequest, response) ->
+                assertEquals("Bearer test-value", ((HttpServletRequest) forwardedRequest).getHeader("Authorization")));
+
+        ArgumentCaptor<KallLogg> captor = ArgumentCaptor.forClass(KallLogg.class);
+        verify(kallLoggRepository).save(captor.capture());
+        assertEquals("GET /api/test\naUtHoRiZaTiOn: Bearer [MASKERT]\nAccept: application/json\n",
+                captor.getValue().getRequest());
+    }
 
     @Mock
     private KallLoggRepository kallLoggRepository;

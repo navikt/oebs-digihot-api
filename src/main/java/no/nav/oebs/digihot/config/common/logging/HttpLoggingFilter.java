@@ -104,7 +104,11 @@ public class HttpLoggingFilter extends OncePerRequestFilter {
 		HttpHeaders headers = new HttpHeaders();
 
 		for (String headerName : Collections.list(request.getHeaderNames())) {
-			headers.addAll(headerName, Collections.list(request.getHeaders(headerName)));
+			if (HttpHeaders.AUTHORIZATION.equalsIgnoreCase(headerName)) {
+				headers.add(headerName, "Bearer [MASKERT]");
+			} else {
+				headers.addAll(headerName, Collections.list(request.getHeaders(headerName)));
+			}
 		}
 		return headers;
 	}
