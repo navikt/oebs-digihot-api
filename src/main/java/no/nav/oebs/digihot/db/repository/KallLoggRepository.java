@@ -8,6 +8,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @Transactional(propagation = Propagation.REQUIRES_NEW)
-public interface KallLoggRepository extends JpaRepository<KallLogg, Integer>, KallLoggRepositoryCustom {
+public interface KallLoggRepository extends JpaRepository<KallLogg, Integer> {
 
 }

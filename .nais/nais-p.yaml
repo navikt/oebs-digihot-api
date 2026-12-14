@@ -20,11 +20,11 @@ spec:
     max: 2
     cpuThresholdPercentage: 50
   liveness:
-    path: /internal/isalive
+    path: /actuator/health/liveness
     initialDelay: 60
     timeout: 11
   readiness:
-    path: /internal/isready
+    path: /actuator/health/readiness
     initialDelay: 60
     timeout: 10
   resources:
