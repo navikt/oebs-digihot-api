@@ -45,6 +45,6 @@ no.nav.security.jwt:
       proxyurl: http://webproxy-nais.nav.no:8088
 
 oebs:
-  environment: ${OEBS_ENVIRONMENT}
+  environment: OEBS
   version: 1.0.0
   date: 15.06.2026
