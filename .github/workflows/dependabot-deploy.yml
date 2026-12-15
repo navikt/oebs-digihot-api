@@ -29,7 +29,7 @@ jobs:
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
         if: github.event.pull_request.user.login == 'dependabot[bot]'
         with:
-          java-version: '25'
+          java-version: '21'
           distribution: 'temurin'
           server-id: github
           server-username: MAVEN_USERNAME
