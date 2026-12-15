@@ -18,7 +18,7 @@ jobs:
           private-key: ${{ secrets.PRIVATE_KEY }}
 
       - name: Automerge Dependabot PRs
-        uses: navikt/automerge-dependabot@69852d2204654904759e85f88f4a45bbf8854905
+        uses: navikt/automerge-dependabot@434c06dd970b2ff10de176a1eb50cab0614afe3f
         with:
           token: ${{ steps.app-token.outputs.token }}
           blackout-periods: "Sat,Sun,May 1,May 17,Dec 24-Jan 3"
